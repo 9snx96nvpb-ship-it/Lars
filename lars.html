@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeavtale – Lars Henrik Olsen</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        background: #fff;
+        padding: 30px 35px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        max-width: 500px;
+        width: 100%;
+        text-align: center;
+    }
+
+    h1 {
+        color: #1e3c72;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 16px;
+        margin: 5px 0;
+    }
+
+    .highlight {
+        font-weight: bold;
+        color: #ff416c;
+    }
+
+    .countdown {
+        font-size: 28px;
+        font-weight: bold;
+        margin: 20px 0;
+        color: #ff4b2b;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    .buttons button {
+        background: linear-gradient(45deg, #1e90ff, #00c6ff);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        margin: 10px 5px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .buttons button:hover {
+        background: linear-gradient(45deg, #ff416c, #ff4b2b);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .contact {
+        display: none;
+        margin-top: 15px;
+        font-weight: bold;
+        color: #333;
+        background: #f0f8ff;
+        padding: 12px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        animation: fadein 0.5s ease-in-out;
+    }
+
+    @keyframes fadein {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .calendar {
+        margin-top: 15px;
+        display: inline-block;
+        background: #28a745;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .calendar:hover {
+        background: #218838;
+        transform: translateY(-2px);
+    }
+
+    .map-link {
+        margin-top: 10px;
+        display: block;
+        color: #1e90ff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .map-link:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Timeavtale</h1>
+    <p><span class="highlight">Pasient:</span> Lars Henrik Olsen</p>
+    <p><span class="highlight">Fødselsnummer:</span> 090114-99876</p>
+    <p><span class="highlight">Adresse:</span> Årøhagen 6, 6422 Molde</p>
+    <p><span class="highlight">Pasient.nr:</span> 120987</p>
+    <p><span class="highlight">Gjelder for:</span> Justering av såler</p>
+    <hr>
+    <p><span class="highlight">Dato:</span> Tirsdag 9. juni 2026</p>
+    <p><span class="highlight">Klokkeslett:</span> 10:45</p>
+    <p><span class="highlight">Hos:</span> Ortoped Mohammad Arkan Osman</p>
+    <p><span class="highlight">Status:</span> AKTIV</p>
+
+    <div class="countdown" id="countdown">Nedtelling: -- dager --:--:--</div>
+
+    <div class="buttons">
+        <button onclick="showContact()">Avlys time</button>
+        <button onclick="showContact()">Endre time</button>
+    </div>
+
+    <div class="contact" id="contact">
+        Kontakt: <br>
+        <strong>40165888</strong> <br>
+        <strong>ortopedromsdal@gmail.com</strong>
+    </div>
+
+    <a class="calendar" href="data:text/calendar;charset=utf8,BEGIN:VCALENDAR%0AVERSION:2.0%0ABEGIN:VEVENT%0ASUMMARY:Time hos OrtopedRomsdal AS avd Molde%0ADTSTART:20260609T104500%0ADTEND:20260609T114500%0ALOCATION:OrtopedRomsdal avd Molde, Parkvegen 81, 6412 Molde%0ADESCRIPTION:Time hos Mohammad.A Osman for justering av såler%0AEND:VEVENT%0AEND:VCALENDAR" download="time_Lars_Henrik_Olsen.ics">
+        Legg til i kalender
+    </a>
+
+    <p><strong>Oppmøtested:</strong></p>
+    <p>OrtopedRomsdal avd Molde</p>
+    <p>Parkvegen 81, 6412 Molde</p>
+    <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Parkvegen+81,+6412+Molde" target="_blank">Se kart</a>
+</div>
+
+<script>
+    // Countdown
+    const countDownDate = new Date("June 9, 2026 10:45:00").getTime();
+
+    const countdownFunction = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = countDownDate - now;
+
+        if(distance < 0){
+            clearInterval(countdownFunction);
+            document.getElementById("countdown").innerHTML = "Timens startet!";
+        } else {
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").innerHTML = 
+                `Nedtelling: ${days} dager ${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+        }
+    }, 1000);
+
+    // Show contact info
+    function showContact(){
+        document.getElementById("contact").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
